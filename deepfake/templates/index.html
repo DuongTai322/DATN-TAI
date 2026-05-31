@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deepfake Detector</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <main class="page-wrap">
+      <section class="panel">
+        <div class="hero">
+          <p class="eyebrow">Video Forensics</p>
+          <h1>Deepfake Detector</h1>
+          <p class="sub">Upload a video to analyze overall classification and suspicious temporal segments.</p>
+
+          {% if model_error %}
+          <div class="error-box">
+            Failed to load model: {{ model_error }}
+          </div>
+          {% endif %}
+        </div>
+
+        <form id="predict-form" class="upload-box">
+          <label for="video">Choose a video file</label>
+          <input id="video" name="file" type="file" accept="video/*" required />
+          <button id="submit-btn" type="submit">Analyze Now</button>
+        </form>
+
+        <div id="status" class="status"></div>
+
+        <div id="result" class="result hidden">
+          <div class="result-header">
+            <h2>Result</h2>
+            <span id="result-label" class="label-pill">-</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p class="metric-title">Fake Probability</p>
+              <p id="result-prob" class="metric-value">-</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-title">Confidence</p>
+              <p id="result-confidence" class="metric-value">-</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-title">Total Frames</p>
+              <p id="result-total-frames" class="metric-value">-</p>
+            </article>
+            <article class="metric-card">
+              <p class="metric-title">FPS</p>
+              <p id="result-fps" class="metric-value">-</p>
+            </article>
+          </div>
+
+          <section class="section-block">
+            <h3>Suspicious Temporal Segments</h3>
+            <p id="segments-empty" class="muted">No data yet.</p>
+            <ul id="segments-list" class="segments-list"></ul>
+          </section>
+
+          <section class="section-block">
+            <h3>Suspicion Score Over Time</h3>
+            <div id="temporal-timeline" class="timeline"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
